@@ -1,8 +1,9 @@
 import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from database import engine, Base
-from routes import tools, settings
+from apps.api.database import engine, Base
+from apps.api.routes import tools, settings, jobs
+import apps.api.models as models
 
 # Create tables if they don't exist
 Base.metadata.create_all(bind=engine)
@@ -24,6 +25,7 @@ app.add_middleware(
 
 app.include_router(tools.router, prefix="/tools", tags=["tools"])
 app.include_router(settings.router, prefix="/settings", tags=["settings"])
+app.include_router(jobs.router, prefix="/jobs", tags=["jobs"])
 
 @app.get("/")
 def read_root():

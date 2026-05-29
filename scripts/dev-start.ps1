@@ -14,7 +14,7 @@ if (-not (Get-Command "npm" -ErrorAction SilentlyContinue)) {
 
 # Start Backend
 Write-Host "Starting FastAPI Backend..." -ForegroundColor Green
-$backendProcess = Start-Process -FilePath "cmd.exe" -ArgumentList "/k cd apps\api && pip install -r requirements.txt && uvicorn main:app --reload --port 8000" -PassThru
+$backendProcess = Start-Process -FilePath "cmd.exe" -ArgumentList "/k if not exist venv (python -m venv venv) && .\venv\Scripts\activate && pip install -r apps\api\requirements.txt && uvicorn apps.api.main:app --reload --port 8000" -PassThru
 
 # Start Frontend
 Write-Host "Starting Next.js Frontend..." -ForegroundColor Green
